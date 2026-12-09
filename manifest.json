@@ -1,16 +1,18 @@
 {
-  "name": "erer",
-  "short_name": "erer",
-  "start_url": "/",
+  "name": "Claude",
+  "short_name": "Claude",
+  "description": "液态玻璃风格 AI 聊天前端",
+  "start_url": "/-UI/",
+  "scope": "/-UI/",
   "display": "standalone",
-  "background_color": "#000000",
+  "background_color": "#1b2440",
   "theme_color": "#1b2440",
-  "description": "我的专属AI助手",
   "icons": [
     {
-      "src": "https://pwa-builder.dev/assets/icons/pwa-builder-icon-512.png",
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
