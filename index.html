@@ -68,6 +68,10 @@ header{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:2
 .tip{align-self:center;font-size:10.5px;letter-spacing:1px;color:var(--sub);padding:4px 12px;border-radius:999px}
 
 /* 输入栏 */
+#thinking{display:none;align-items:center;gap:6px;padding:0 16px;margin-bottom:-4px;font-size:11.5px;letter-spacing:1px;color:var(--sub);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#thinking.on{display:flex}
+#thinking i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:tkp 1.2s ease-in-out infinite}
+@keyframes tkp{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 #bar{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:36px}
 #inp{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:var(--fs,14px);line-height:1.6;max-height:120px;padding:7px 0}
 #inp::placeholder{color:var(--sub)}
@@ -97,7 +101,7 @@ body.mem #mask,body.set #mask{display:block}body.mem #drawer,body.set #setd{disp
 #setd textarea{width:100%;border-radius:16px;border:1px solid var(--gb);background:var(--g2);color:var(--text);font:inherit;font-size:11.5px;line-height:1.7;padding:10px 12px;outline:0;resize:vertical}
 label.pill{display:inline-block;text-align:center}
 .btns{flex-wrap:wrap}
-#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9;font-size:11px;letter-spacing:1px;padding:7px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:50;font-size:11px;letter-spacing:1px;padding:7px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:86vw;text-align:center}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ic{width:40px;height:40px;border-radius:50%;padding:0;font-size:17px;color:var(--text);cursor:pointer;flex:none}
@@ -182,15 +186,15 @@ header{position:relative;height:52px;padding:0 2px;flex:none}
 .mi{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;font-size:14px;padding:10px 14px;border-radius:14px;cursor:pointer}
 .mi:active{background:rgba(255,255,255,.12)}
 .mi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#stkPanel{left:12px;right:12px;max-width:536px;margin:0 auto;padding:12px;border-radius:26px;max-height:46vh}
+#stkPanel{left:12px;right:12px;max-width:536px;margin:0 auto;padding:10px;border-radius:22px;max-height:38vh}
 #stkPanel.on{display:flex;flex-direction:column;gap:8px}
 .sph{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:2px}
 .sph-acts{display:flex;align-items:center;gap:14px}
-#stkGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow-y:auto}
-.stk{position:relative;aspect-ratio:1;border:0;padding:4px;background:rgba(255,255,255,.08);border-radius:16px;cursor:pointer;color:var(--text)}
-.stk img{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block}
-.stk .x{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#e55;color:#fff;font-size:11px;line-height:20px;text-align:center}
-.stk.add{font-size:26px;color:var(--sub)}
+#stkGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow-y:auto}
+.stk{position:relative;aspect-ratio:1;border:0;padding:3px;background:rgba(255,255,255,.08);border-radius:12px;cursor:pointer;color:var(--text)}
+.stk img{width:100%;height:100%;object-fit:contain;border-radius:9px;display:block}
+.stk .x{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#e55;color:#fff;font-size:10px;line-height:18px;text-align:center}
+.stk.add{font-size:20px;color:var(--sub)}
 /* 字号刻度滑块 */
 .stp{display:flex;align-items:flex-start;gap:8px;font-size:12px}
 .stp .mn,.stp .vl{width:40px;margin-top:3px;color:var(--sub)}.stp .vl{text-align:right;color:var(--text)}
@@ -224,6 +228,7 @@ body.gl .bub,body.gl .who b{text-shadow:0 1px 3px rgba(0,0,0,.45)}
     <button class="ic glass" id="bSet" style="display:none" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   </header>
   <div id="list"></div>
+  <div id="thinking" aria-live="polite"><i></i><span id="thinkTxt">思考中…</span></div>
   <div id="bar" class="glass">
     <div id="atts"></div>
     <div class="brow"><button class="ic glass" id="upl" aria-label="上传图片或文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="inp" rows="1" placeholder="和 Claude 聊聊…" aria-label="输入消息"></textarea><button class="ic glass" id="send" aria-label="发送"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></button></div>
@@ -307,7 +312,32 @@ $('#nmi').addEventListener('keydown',function(e){if(e.key==='Enter')nmGo()});
 
 var API=Object.assign({p:'anthropic',u:'',k:'',m:''},load('dad.api',{}));
 var APD={anthropic:['https://api.anthropic.com','claude-sonnet-4-5'],openai:['https://api.openai.com/v1','gpt-4o']};
-function b64(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result.split(',')[1])};r.onerror=no;r.readAsDataURL(b)})}
+/* 将图片 Blob 转为接口通用的 base64（自动识别真实格式，webp 等自动转 png 防止报错） */
+function b64(b){
+  return new Promise(function(ok,no){
+    if(b&&typeof b==='object'&&b.url){ok({url:b.url});return}
+    var read=function(blob){
+      var r=new FileReader();
+      r.onload=function(){
+        var s=r.result||'',m=(s.match(/^data:([^;]+);base64,/)||[])[1]||'image/png';
+        ok({mime:m,data:s.split(',')[1]});
+      };
+      r.onerror=no;
+      r.readAsDataURL(blob);
+    };
+    if(b&&b.type&&!/^image\/(jpeg|png|gif)$/i.test(b.type)){
+      var u=URL.createObjectURL(b),im=new Image();
+      im.onload=function(){
+        var c=document.createElement('canvas');c.width=im.width||160;c.height=im.height||160;
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+        var d=c.toDataURL('image/png');
+        ok({mime:'image/png',data:d.split(',')[1]});
+      };
+      im.onerror=function(){URL.revokeObjectURL(u);read(b)};
+      im.src=u;
+    }else{read(b)}
+  });
+}
 function apiErr(code,msg){var e=new Error(msg||code);e.code=code;return e}
 sample=async function(input,opt){
   opt=opt||{};if(!API.k)throw apiErr('nokey');
@@ -316,11 +346,11 @@ sample=async function(input,opt){
   if(opt.images){for(var i=0;i<opt.images.length;i++)imgs.push(await b64(opt.images[i]))}
   var last=ms[ms.length-1],url,hd,body;
   if(API.p==='anthropic'){
-    if(imgs.length)last.content=imgs.map(function(d){return{type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}}}).concat([{type:'text',text:last.content}]);
+    if(imgs.length)last.content=imgs.filter(function(d){return d.data}).map(function(d){return{type:'image',source:{type:'base64',media_type:d.mime||'image/png',data:d.data}}}).concat([{type:'text',text:last.content}]);
     url=base+'/v1/messages';hd={'content-type':'application/json','x-api-key':API.k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
     body={model:model,max_tokens:2048,stream:true,messages:ms}
   }else{
-    if(imgs.length)last.content=[{type:'text',text:last.content}].concat(imgs.map(function(d){return{type:'image_url',image_url:{url:'data:image/jpeg;base64,'+d}}}));
+    if(imgs.length)last.content=[{type:'text',text:last.content}].concat(imgs.map(function(d){return{type:'image_url',image_url:{url:d.url||('data:'+(d.mime||'image/png')+';base64,'+d.data)}}}));
     url=base+'/chat/completions';hd={'content-type':'application/json','authorization':'Bearer '+API.k};
     body={model:model,stream:true,messages:ms}
   }
@@ -371,13 +401,15 @@ async function send(){
   if((!text&&!atts.length)||busy)return;
   if(!API.k){toast('先到 设置 → 接口 填上密钥');return}
   busy=true;$('#send').disabled=true;inp.value='';fit();
+  $('#thinkTxt').textContent=aiName+' 正在思考中…';
+  $('#thinking').classList.add('on');
   if(!chat.length)$('#list').textContent='';
   var imgs=[],extra='',tag='',thumb='',isStk=false;
   atts.forEach(function(a){if(a.img){imgs.push(a.blob);if(!thumb){thumb=a.thumb;isStk=!!a.isStk}else tag+='\n📎 '+a.name}else{tag+='\n📎 '+a.name;extra+='\n\n[附件：'+a.name+']\n'+a.text.slice(0,8000)}});
   var shown=(text+tag).trim();atts=[];showAtts();
   chat.push({role:'user',content:shown,img:thumb||undefined,stk:isStk||undefined});bubble('user',shown,thumb,isStk);
   var ai=bubble('assistant','…');scroll();
-  var msgs=chat.slice(-30).map(function(m){return{role:m.role,content:m.content||'（发了一张图片）'}});
+  var msgs=chat.slice(-30).map(function(m){return{role:m.role,content:m.content||'（发了一个表情包）'}});
   while(msgs.length&&msgs[0].role!=='user')msgs.shift();
   if(extra)msgs[msgs.length-1].content+=extra;
   msgs[0].content=persona()+'\n\n——以上是设定，以下是对话——\n'+msgs[0].content;
@@ -390,6 +422,7 @@ async function send(){
     chat.pop();ai.closest('.row').remove();$('#list').lastChild&&$('#list').lastChild.remove();
     inp.value=text;
     toast(e&&e.code==='rate_limited'?'说太快啦，稍等一下再发':e&&e.code==='nokey'?'先到 设置 → 接口 填上密钥':'没发出去：'+((e&&e.message)||'网络错误').slice(0,40))}
+  $('#thinking').classList.remove('on');
   busy=false;$('#send').disabled=false;
   if(!chat.length)render()}
 
@@ -552,7 +585,7 @@ setAv($('#avH'),0);
 
 /* ===== 表情包（支持批量导入 + 80×80 发送） ===== */
 var stk=load('dad.stk',[]),stkMan=false,STK_MAX=120;
-function dataBlob(d){var p=d.split(','),m=p[0].match(/:(.*?);/)[1],b=atob(p[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:m})}
+function dataBlob(d){var p=d.split(','),m=(p[0].match(/:(.*?);/)||[])[1]||'image/png',b=atob((p[1]||'').replace(/\s/g,'')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:m})}
 function popClose(){['plusMenu','stkPanel','pop'].forEach(function(i){$('#'+i).classList.remove('on')})}
 function popOpen(id){var r=$('#bar').getBoundingClientRect(),e=$('#'+id);e.style.bottom=(innerHeight-r.top+10)+'px';e.classList.add('on');$('#pop').classList.add('on')}
 function renderStk(){var g=$('#stkGrid');g.textContent='';
@@ -567,7 +600,10 @@ async function sendStk(d){
   try{
     var b;
     if(d.indexOf('data:')===0){b=dataBlob(d)}
-    else{var r=await fetch(d);if(!r.ok)throw new Error('fetch');b=await r.blob()}
+    else{
+      try{var r=await fetch(d);if(!r.ok)throw new Error('fetch');b=await r.blob()}
+      catch(err){b={url:d}}
+    }
     atts.push({name:'表情包',img:true,blob:b,thumb:d,isStk:true});showAtts();send();
   }catch(e){toast('这张表情包读取失败，换一张试试')}
 }
@@ -579,8 +615,7 @@ function addStkBlob(blob){
       var k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');
       c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
       c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-      var d=c.toDataURL('image/webp',.82);
-      if(d.indexOf('data:image/webp')!==0)d=blob.type==='image/jpeg'?c.toDataURL('image/jpeg',.82):c.toDataURL('image/png');
+      var d=blob.type==='image/jpeg'?c.toDataURL('image/jpeg',.82):c.toDataURL('image/png');
       stk.push(d);
       try{localStorage.setItem('dad.stk',JSON.stringify(stk));ok('ok')}
       catch(e){stk.pop();ok('quota')}
