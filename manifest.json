@@ -1,0 +1,12 @@
+{
+  "background_color": "#000000",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "erer",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "erer",
+  "start_url": "/",
+  "theme_color": "#1b2440",
+  "lang": "zh"
+}
