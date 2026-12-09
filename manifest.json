@@ -4,7 +4,7 @@
   "description": "液态玻璃风格 AI 聊天前端",
   "start_url": "/-UI/",
   "scope": "/-UI/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#1b2440",
   "theme_color": "#1b2440",
   "icons": [
