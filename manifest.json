@@ -1,12 +1,16 @@
 {
-  "background_color": "#000000",
-  "dir": "ltr",
-  "display": "standalone",
   "name": "erer",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "erer",
   "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
   "theme_color": "#1b2440",
-  "lang": "zh"
+  "description": "我的专属AI助手",
+  "icons": [
+    {
+      "src": "https://pwa-builder.dev/assets/icons/pwa-builder-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
